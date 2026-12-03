@@ -21,6 +21,20 @@ public class LoginSteps {
         driver.get("file:///C:/Users/PC/Downloads/t2_20261203_4cm3b4nk_six-seven-tu-bb-fiu-fiu/t2/login_acmebank.html");
     }
 
+    //Credenciales válidas
+    @When("Se completa el formulario correctamente con el username {string} y el password {string}")
+    public void completarFormularioCorrecto(String actualUsername, String actualPassword) {
+        driver.findElement(By.id("username")).sendKeys(actualUsername);
+        driver.findElement(By.id("password")).sendKeys(actualPassword);
+        driver.findElement(By.id("loginBtn")).click();
+    }
+
+    @Then("Se verifica que el mensaje es {string}")
+    public void verificarMensajeCorrecto(String mensajeEsperado) {
+        final var mensajeCorrecto = driver.findElement(By.id("mensaje"));
+        Assertions.assertEquals(mensajeEsperado, mensajeCorrecto.getText());
+    }
+
     //Credenciales incorrectas
     @When("Se completa el formulario con el username {string} y el password {string}")
     public void completarFormulario(String username, String password) {
