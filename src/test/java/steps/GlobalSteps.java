@@ -24,6 +24,7 @@ public class GlobalSteps {
         try{
             Thread.sleep(10000);
         }catch (InterruptedException interruptedException){}
+        // Cerrar sesion
         driver.quit();
     }
 }
