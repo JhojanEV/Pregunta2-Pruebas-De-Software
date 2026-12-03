@@ -49,4 +49,19 @@ public class LoginSteps {
         Assertions.assertEquals(mensajeEsperado, mensajeError.getText());
     }
 
+    // Credenciales vacias
+    @When("Se deja el formulario vacio")
+    public void dejarFormularioVacio() {
+        driver.findElement(By.id("username")).clear();
+        driver.findElement(By.id("password")).clear();
+        driver.findElement(By.id("loginBtn")).click();
+    }
+
+    @Then("Se verifica que el mensaje de formulario vacio es {string}")
+    public void verificarMensajeVacio(String mensajeEsperadoVacio) {
+        final var mensajeVacio = driver.findElement(By.id("mensaje"));
+        Assertions.assertEquals(mensajeEsperadoVacio, mensajeVacio.getText());
+    }
+
+
 }
